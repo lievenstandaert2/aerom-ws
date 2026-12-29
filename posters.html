@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; overflow: hidden; }
+  /* only the right part scrolls; the sidebar stays put */
+
+  body {
+    display: flex;
+    height: 100vh;
+    height: 100dvh; /* fits mobile browsers with moving toolbars */
+  }
+
+  .sidebar {
+    flex: 0 0 180px;          /* always exactly 180px wide */
+    padding: 16px 0;
+    background: #fff;
+    overflow-y: auto;
+  }
+
+  .sidebar img {
+    display: block;
+    width: 180px;
+    height: auto;
+  }
+
+  .menu-link {
+    display: block;
+    width: fit-content;       /* only the word itself is clickable */
+    margin-top: 120px;        /* space below the logo */
+    margin-left: 40px;        /* distance from the left edge of the window */
+    text-transform: uppercase;
+    font-family: "Work Sans", sans-serif;
+    font-weight: 300;         /* Light */
+    font-size: 11px;
+    color: #000;
+    text-decoration: none;
+  }
+
+  .menu-link:hover { text-decoration: underline; }
+
+  .menu-link + .menu-link { margin-top: 12px; }
+
+  main {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 40px;
+    background: #fff;
+    font-family: "Work Sans", sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #000;
+  }
+
+  .columns {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .extra {
+    flex: 0 0 300px;          /* always 300px wide */
+    overflow-wrap: anywhere;  /* lets long web addresses wrap */
+  }
+
+  .extra p { margin-bottom: 8px; }
+  .extra h2 { font-size: 15px; font-weight: 300; margin: 24px 0 8px; }
+  .content a, .extra a { color: #000; }
+
+  .posters { display: flex; align-items: flex-start; gap: 16px; }
+  .posters img { margin-bottom: 24px; }
+  .posters a { flex: 1; min-width: 0; }
+
+  .content {
+    flex: 0 1 800px;          /* 800px, shrinks if the window is narrower */
+    min-width: 0;
+  }
+
+  .content img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+  }
+
+  .content p { margin-bottom: 8px; }
+
+  /* narrower than 1360px: the right column moves below the main text */
+  @media (max-width: 1359px) {
+    .columns { flex-direction: column; }
+    .content { flex: none; width: 800px; max-width: 100%; }
+    .extra   { flex: none; width: 800px; max-width: 100%; margin-top: -8px; }
+  }
+
+  /* phones (upright or sideways): the sidebar becomes a top bar */
+  @media (max-width: 600px), (max-height: 500px) and (max-width: 950px) {
+    body { flex-direction: column; }
+    .sidebar {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+    }
+    .sidebar img { width: 90px; }
+    .menu-link { margin: 0; padding: 12px 0 12px 24px; }
+    .sidebar a:first-child { margin-right: auto; }  /* logo left, links right */
+    .menu-link + .menu-link { margin-top: 0; }
+    main { min-height: 0; }
+    main { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <a href="index.html">
+      <img src="logo/logo.jpg" alt="Logo">
+    </a>
+    <a class="menu-link" href="index.html">Home</a>
+    <a class="menu-link" href="posters.html">Posters</a>
+  </nav>
+
+  <main>
+    <div class="columns">
+    <div class="content">
+      <div class="posters">
+        <a href="images_high_res/poster01.jpg" target="_blank" rel="noopener">
+          <img src="images/poster01.jpg" alt="Poster 1">
+        </a>
+        <a href="images_high_res/poster02.jpg" target="_blank" rel="noopener">
+          <img src="images/poster02.jpg" alt="Poster 2">
+        </a>
+        <a href="images_high_res/poster03.jpg" target="_blank" rel="noopener">
+          <img src="images/poster03.jpg" alt="Poster 3">
+        </a>
+      </div>
+        <p>Concept design posters for the airship, originally printed on A1.</p>
+      </div>
+      <aside class="extra">
+        <p>The Aeromodeller2 is a design for a zero-emission, autonomous, nomad hydrogen-based airship that will never land.</p>
+        <p>The ship regenerates its fuel, creating hydrogen from wind power and the rain on its skin.</p>
+        <p>When it depletes its energy reserves, the ship drops anchor and rests, in order to replenish its energy in a renewable way.</p>
+
+        <h2>INTERVIEWS</h2>
+        <p>“Aeromodeller2, a work as poetical as it is ambitious and thought-provoking.”</p>
+        <p><a href="http://www.we-make-money-not-art.com/archives/2011/07/aeromodeller2.php">http://www.we-make-money-not-art.com/archives/2011/07/aeromodeller2.php</a></p>
+        <p><a href="http://www.lowtechmagazine.com/2009/02/gipsy-zeppelin-baseship.html">http://www.lowtechmagazine.com/2009/02/gipsy-zeppelin-baseship.html</a></p>
+
+        <h2>CONTACT INFO</h2>
+        <p>EMAIL <a href="mailto:lieven@aeromodeller2.be">lieven@aeromodeller2.be</a></p>
+        <p>TEL <a href="tel:+32486945529">+32.486.945.529</a> (BELGIUM)</p>
+      </aside>
+    </div>
+  </main>
+
+</body>
+</html>
